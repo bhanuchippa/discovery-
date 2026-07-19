@@ -151,7 +151,7 @@ async function analyzeInBackground(id: number, userId: string, content: string):
     const apiKey = process.env.OPENAI_API_KEY;
     if (!apiKey || !content.trim()) {
       await db.update(researchTable)
-        .set({ status: "completed", sentiment: "neutral", opportunityScore: 5 })
+        .set({ status: "completed", sentiment: "neutral", opportunityScore: 5, description: "No content provided for analysis." })
         .where(eq(researchTable.id, id));
       return;
     }
@@ -167,7 +167,7 @@ async function analyzeInBackground(id: number, userId: string, content: string):
         messages: [
           {
             role: "system",
-            content: `Analyze customer research and return JSON with: sentiment (positive/negative/neutral/mixed), opportunityScore (1-10), wordCount (integer), insights (array of {title, type, priority, quote, frequency} where type is pain_point|feature_request|goal|complaint|positive_feedback|negative_feedback|recurring_topic|user_need, priority is critical|high|medium|low), painPoints (array of {title, priority, frequency, affectedUsers}).`,
+            content: `Analyze customer research and return JSON with: summary (2-3 sentence executive summary of key findings), sentiment (positive/negative/neutral/mixed), opportunityScore (1-10), wordCount (integer), insights (array of {title, type, priority, quote, frequency} where type is pain_point|feature_request|goal|complaint|positive_feedback|negative_feedback|recurring_topic|user_need, priority is critical|high|medium|low), painPoints (array of {title, priority, frequency, affectedUsers}). Return ONLY valid JSON, no markdown.`,
           },
           { role: "user", content: content.slice(0, 4000) },
         ],
@@ -181,6 +181,7 @@ async function analyzeInBackground(id: number, userId: string, content: string):
     await database.update(researchTable)
       .set({
         status: "completed",
+        description: analysis.summary ?? null,
         sentiment: analysis.sentiment ?? "neutral",
         opportunityScore: analysis.opportunityScore ?? 5,
         wordCount: analysis.wordCount ?? content.split(/\s+/).length,
