@@ -1,0 +1,2 @@
+- [DiscoveryOS Stack](discovery-os-stack.md) — full-stack AI SaaS for PMs; React/Vite + Express/Drizzle/PG + Clerk auth + OpenAI; all key decisions here.
+- [Lucide Map Icon Conflict](lucide-map-conflict.md) — never import `Map` from lucide-react by that name; rename to `MapIcon` to avoid native JS Map constructor collision.

@@ -3,20 +3,38 @@ info:
   # Do not change the title, if the title changes, the import paths will be broken
   title: Api
   version: 0.1.0
-  description: API specification
+  description: DiscoveryOS API specification
 servers:
   - url: /api
     description: Base API path
 tags:
   - name: health
     description: Health operations
+  - name: research
+    description: Research uploads
+  - name: insights
+    description: AI-extracted insights
+  - name: painpoints
+    description: Pain points
+  - name: themes
+    description: Theme clusters
+  - name: segments
+    description: User segments
+  - name: roadmap
+    description: Roadmap items
+  - name: reports
+    description: Reports
+  - name: analytics
+    description: Analytics and dashboard
+  - name: search
+    description: AI search
+
 paths:
   /healthz:
     get:
       operationId: healthCheck
       tags: [health]
       summary: Health check
-      description: Returns server health status
       responses:
         "200":
           description: Healthy
@@ -24,13 +42,1570 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/HealthStatus"
+
+  # ── Research uploads ──────────────────────────────────────────────────────
+  /research:
+    get:
+      operationId: listResearch
+      tags: [research]
+      summary: List research items
+      parameters:
+        - name: type
+          in: query
+          schema:
+            type: string
+            enum: [interview, survey, support_ticket, feedback, transcript, other]
+        - name: status
+          in: query
+          schema:
+            type: string
+            enum: [pending, processing, completed, failed]
+        - name: limit
+          in: query
+          schema:
+            type: integer
+            default: 50
+        - name: offset
+          in: query
+          schema:
+            type: integer
+            default: 0
+      responses:
+        "200":
+          description: List of research items
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/ResearchItem"
+    post:
+      operationId: createResearch
+      tags: [research]
+      summary: Create a research item (metadata only; upload file separately)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ResearchInput"
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ResearchItem"
+
+  /research/{id}:
+    get:
+      operationId: getResearch
+      tags: [research]
+      summary: Get a research item
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Research item
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ResearchItem"
+        "404":
+          description: Not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+    patch:
+      operationId: updateResearch
+      tags: [research]
+      summary: Update a research item
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ResearchUpdate"
+      responses:
+        "200":
+          description: Updated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ResearchItem"
+        "404":
+          description: Not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+    delete:
+      operationId: deleteResearch
+      tags: [research]
+      summary: Delete a research item
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "204":
+          description: Deleted
+        "404":
+          description: Not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
+  /research/{id}/analyze:
+    post:
+      operationId: analyzeResearch
+      tags: [research]
+      summary: Trigger AI analysis on a research item
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Analysis triggered
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ResearchItem"
+
+  # ── Insights ──────────────────────────────────────────────────────────────
+  /insights:
+    get:
+      operationId: listInsights
+      tags: [insights]
+      summary: List insights
+      parameters:
+        - name: researchId
+          in: query
+          schema:
+            type: ["integer", "null"]
+        - name: type
+          in: query
+          schema:
+            type: string
+            enum: [pain_point, feature_request, goal, complaint, positive_feedback, negative_feedback, recurring_topic, user_need]
+        - name: priority
+          in: query
+          schema:
+            type: string
+            enum: [critical, high, medium, low]
+        - name: limit
+          in: query
+          schema:
+            type: integer
+            default: 50
+        - name: offset
+          in: query
+          schema:
+            type: integer
+            default: 0
+      responses:
+        "200":
+          description: List of insights
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Insight"
+    post:
+      operationId: createInsight
+      tags: [insights]
+      summary: Create an insight manually
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/InsightInput"
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Insight"
+
+  /insights/{id}:
+    get:
+      operationId: getInsight
+      tags: [insights]
+      summary: Get an insight
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Insight
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Insight"
+        "404":
+          description: Not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+    patch:
+      operationId: updateInsight
+      tags: [insights]
+      summary: Update an insight
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/InsightUpdate"
+      responses:
+        "200":
+          description: Updated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Insight"
+    delete:
+      operationId: deleteInsight
+      tags: [insights]
+      summary: Delete an insight
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "204":
+          description: Deleted
+
+  # ── Pain points ───────────────────────────────────────────────────────────
+  /pain-points:
+    get:
+      operationId: listPainPoints
+      tags: [painpoints]
+      summary: List pain points
+      parameters:
+        - name: themeId
+          in: query
+          schema:
+            type: ["integer", "null"]
+        - name: segmentId
+          in: query
+          schema:
+            type: ["integer", "null"]
+        - name: priority
+          in: query
+          schema:
+            type: string
+            enum: [critical, high, medium, low]
+        - name: limit
+          in: query
+          schema:
+            type: integer
+            default: 50
+      responses:
+        "200":
+          description: List of pain points
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/PainPoint"
+    post:
+      operationId: createPainPoint
+      tags: [painpoints]
+      summary: Create a pain point
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/PainPointInput"
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PainPoint"
+
+  /pain-points/{id}:
+    get:
+      operationId: getPainPoint
+      tags: [painpoints]
+      summary: Get a pain point
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Pain point
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PainPoint"
+    patch:
+      operationId: updatePainPoint
+      tags: [painpoints]
+      summary: Update a pain point
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/PainPointUpdate"
+      responses:
+        "200":
+          description: Updated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PainPoint"
+    delete:
+      operationId: deletePainPoint
+      tags: [painpoints]
+      summary: Delete a pain point
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "204":
+          description: Deleted
+
+  # ── Themes ────────────────────────────────────────────────────────────────
+  /themes:
+    get:
+      operationId: listThemes
+      tags: [themes]
+      summary: List themes
+      responses:
+        "200":
+          description: List of themes
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Theme"
+    post:
+      operationId: createTheme
+      tags: [themes]
+      summary: Create a theme
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ThemeInput"
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Theme"
+
+  /themes/{id}:
+    get:
+      operationId: getTheme
+      tags: [themes]
+      summary: Get a theme
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Theme
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Theme"
+    patch:
+      operationId: updateTheme
+      tags: [themes]
+      summary: Update a theme
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ThemeUpdate"
+      responses:
+        "200":
+          description: Updated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Theme"
+    delete:
+      operationId: deleteTheme
+      tags: [themes]
+      summary: Delete a theme
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "204":
+          description: Deleted
+
+  # ── Segments ──────────────────────────────────────────────────────────────
+  /segments:
+    get:
+      operationId: listSegments
+      tags: [segments]
+      summary: List user segments
+      responses:
+        "200":
+          description: List of segments
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Segment"
+    post:
+      operationId: createSegment
+      tags: [segments]
+      summary: Create a segment
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/SegmentInput"
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Segment"
+
+  /segments/{id}:
+    get:
+      operationId: getSegment
+      tags: [segments]
+      summary: Get a segment
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Segment
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Segment"
+    patch:
+      operationId: updateSegment
+      tags: [segments]
+      summary: Update a segment
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/SegmentUpdate"
+      responses:
+        "200":
+          description: Updated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Segment"
+    delete:
+      operationId: deleteSegment
+      tags: [segments]
+      summary: Delete a segment
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "204":
+          description: Deleted
+
+  # ── Roadmap ───────────────────────────────────────────────────────────────
+  /roadmap:
+    get:
+      operationId: listRoadmapItems
+      tags: [roadmap]
+      summary: List roadmap items
+      parameters:
+        - name: horizon
+          in: query
+          schema:
+            type: string
+            enum: [now, next, later]
+        - name: priority
+          in: query
+          schema:
+            type: string
+            enum: [critical, high, medium, low]
+      responses:
+        "200":
+          description: List of roadmap items
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/RoadmapItem"
+    post:
+      operationId: createRoadmapItem
+      tags: [roadmap]
+      summary: Create a roadmap item
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/RoadmapItemInput"
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/RoadmapItem"
+
+  /roadmap/{id}:
+    get:
+      operationId: getRoadmapItem
+      tags: [roadmap]
+      summary: Get a roadmap item
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Roadmap item
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/RoadmapItem"
+    patch:
+      operationId: updateRoadmapItem
+      tags: [roadmap]
+      summary: Update a roadmap item
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/RoadmapItemUpdate"
+      responses:
+        "200":
+          description: Updated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/RoadmapItem"
+    delete:
+      operationId: deleteRoadmapItem
+      tags: [roadmap]
+      summary: Delete a roadmap item
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "204":
+          description: Deleted
+
+  # ── Reports ───────────────────────────────────────────────────────────────
+  /reports:
+    get:
+      operationId: listReports
+      tags: [reports]
+      summary: List generated reports
+      responses:
+        "200":
+          description: List of reports
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Report"
+    post:
+      operationId: createReport
+      tags: [reports]
+      summary: Generate a new report
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ReportInput"
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Report"
+
+  /reports/{id}:
+    get:
+      operationId: getReport
+      tags: [reports]
+      summary: Get a report
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Report
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Report"
+    delete:
+      operationId: deleteReport
+      tags: [reports]
+      summary: Delete a report
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "204":
+          description: Deleted
+
+  # ── Analytics / Dashboard (wow endpoints) ────────────────────────────────
+  /analytics/dashboard:
+    get:
+      operationId: getDashboardStats
+      tags: [analytics]
+      summary: Get dashboard KPI summary
+      responses:
+        "200":
+          description: Dashboard statistics
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DashboardStats"
+
+  /analytics/trends:
+    get:
+      operationId: getTrends
+      tags: [analytics]
+      summary: Get weekly trends for pain points, insights, uploads
+      parameters:
+        - name: weeks
+          in: query
+          schema:
+            type: integer
+            default: 12
+      responses:
+        "200":
+          description: Trend data
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/TrendPoint"
+
+  /analytics/sentiment:
+    get:
+      operationId: getSentimentBreakdown
+      tags: [analytics]
+      summary: Get sentiment distribution
+      responses:
+        "200":
+          description: Sentiment breakdown
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SentimentBreakdown"
+
+  /analytics/top-themes:
+    get:
+      operationId: getTopThemes
+      tags: [analytics]
+      summary: Get top themes by frequency
+      parameters:
+        - name: limit
+          in: query
+          schema:
+            type: integer
+            default: 10
+      responses:
+        "200":
+          description: Top themes
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/ThemeStat"
+
+  /analytics/segments-breakdown:
+    get:
+      operationId: getSegmentsBreakdown
+      tags: [analytics]
+      summary: Get breakdown of insights by segment
+      responses:
+        "200":
+          description: Segments breakdown
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/SegmentStat"
+
+  /analytics/monthly-uploads:
+    get:
+      operationId: getMonthlyUploads
+      tags: [analytics]
+      summary: Get monthly upload counts
+      parameters:
+        - name: months
+          in: query
+          schema:
+            type: integer
+            default: 6
+      responses:
+        "200":
+          description: Monthly uploads
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/MonthlyUpload"
+
+  # ── AI Search ─────────────────────────────────────────────────────────────
+  /search:
+    post:
+      operationId: aiSearch
+      tags: [search]
+      summary: AI natural-language search across all research and insights
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/SearchQuery"
+      responses:
+        "200":
+          description: Search results
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SearchResult"
+
 components:
   schemas:
     HealthStatus:
       type: object
+      required: [status]
       properties:
         status:
           type: string
-      required:
-        - status
 
+    ErrorResponse:
+      type: object
+      required: [error]
+      properties:
+        error:
+          type: string
+
+    # ── Research ─────────────────────────────────────────────────────────────
+    ResearchItem:
+      type: object
+      required: [id, userId, title, type, status, createdAt, updatedAt]
+      properties:
+        id:
+          type: integer
+        userId:
+          type: string
+        title:
+          type: string
+        description:
+          type: ["string", "null"]
+        type:
+          type: string
+          enum: [interview, survey, support_ticket, feedback, transcript, other]
+        status:
+          type: string
+          enum: [pending, processing, completed, failed]
+        sourceUrl:
+          type: ["string", "null"]
+        fileName:
+          type: ["string", "null"]
+        fileSize:
+          type: ["integer", "null"]
+        textContent:
+          type: ["string", "null"]
+        language:
+          type: ["string", "null"]
+        wordCount:
+          type: ["integer", "null"]
+        sentiment:
+          type: ["string", "null"]
+          enum: [positive, negative, neutral, mixed, null]
+        opportunityScore:
+          type: ["number", "null"]
+        insightCount:
+          type: integer
+        createdAt:
+          type: string
+          format: date-time
+        updatedAt:
+          type: string
+          format: date-time
+
+    ResearchInput:
+      type: object
+      required: [title, type]
+      properties:
+        title:
+          type: string
+          minLength: 1
+        description:
+          type: string
+        type:
+          type: string
+          enum: [interview, survey, support_ticket, feedback, transcript, other]
+        sourceUrl:
+          type: string
+        fileName:
+          type: string
+        fileSize:
+          type: integer
+        textContent:
+          type: string
+
+    ResearchUpdate:
+      type: object
+      properties:
+        title:
+          type: string
+          minLength: 1
+        description:
+          type: string
+        type:
+          type: string
+          enum: [interview, survey, support_ticket, feedback, transcript, other]
+        status:
+          type: string
+          enum: [pending, processing, completed, failed]
+        textContent:
+          type: string
+        language:
+          type: string
+        sentiment:
+          type: string
+          enum: [positive, negative, neutral, mixed]
+        opportunityScore:
+          type: number
+
+    # ── Insights ─────────────────────────────────────────────────────────────
+    Insight:
+      type: object
+      required: [id, userId, title, type, priority, frequency, createdAt, updatedAt]
+      properties:
+        id:
+          type: integer
+        userId:
+          type: string
+        researchId:
+          type: ["integer", "null"]
+        themeId:
+          type: ["integer", "null"]
+        segmentId:
+          type: ["integer", "null"]
+        title:
+          type: string
+        description:
+          type: ["string", "null"]
+        quote:
+          type: ["string", "null"]
+        type:
+          type: string
+          enum: [pain_point, feature_request, goal, complaint, positive_feedback, negative_feedback, recurring_topic, user_need]
+        priority:
+          type: string
+          enum: [critical, high, medium, low]
+        frequency:
+          type: integer
+        sentiment:
+          type: ["string", "null"]
+          enum: [positive, negative, neutral, mixed, null]
+        opportunityScore:
+          type: ["number", "null"]
+        revenueImpact:
+          type: ["number", "null"]
+        userValue:
+          type: ["number", "null"]
+        businessValue:
+          type: ["number", "null"]
+        urgency:
+          type: ["number", "null"]
+        createdAt:
+          type: string
+          format: date-time
+        updatedAt:
+          type: string
+          format: date-time
+
+    InsightInput:
+      type: object
+      required: [title, type, priority]
+      properties:
+        researchId:
+          type: integer
+        themeId:
+          type: integer
+        segmentId:
+          type: integer
+        title:
+          type: string
+          minLength: 1
+        description:
+          type: string
+        quote:
+          type: string
+        type:
+          type: string
+          enum: [pain_point, feature_request, goal, complaint, positive_feedback, negative_feedback, recurring_topic, user_need]
+        priority:
+          type: string
+          enum: [critical, high, medium, low]
+        frequency:
+          type: integer
+        sentiment:
+          type: string
+          enum: [positive, negative, neutral, mixed]
+        opportunityScore:
+          type: number
+        revenueImpact:
+          type: number
+        userValue:
+          type: number
+        businessValue:
+          type: number
+        urgency:
+          type: number
+
+    InsightUpdate:
+      type: object
+      properties:
+        themeId:
+          type: ["integer", "null"]
+        segmentId:
+          type: ["integer", "null"]
+        title:
+          type: string
+        description:
+          type: string
+        quote:
+          type: string
+        type:
+          type: string
+          enum: [pain_point, feature_request, goal, complaint, positive_feedback, negative_feedback, recurring_topic, user_need]
+        priority:
+          type: string
+          enum: [critical, high, medium, low]
+        frequency:
+          type: integer
+        sentiment:
+          type: string
+          enum: [positive, negative, neutral, mixed]
+        opportunityScore:
+          type: number
+        revenueImpact:
+          type: number
+        userValue:
+          type: number
+        businessValue:
+          type: number
+        urgency:
+          type: number
+
+    # ── Pain Points ───────────────────────────────────────────────────────────
+    PainPoint:
+      type: object
+      required: [id, userId, title, priority, frequency, createdAt, updatedAt]
+      properties:
+        id:
+          type: integer
+        userId:
+          type: string
+        themeId:
+          type: ["integer", "null"]
+        segmentId:
+          type: ["integer", "null"]
+        title:
+          type: string
+        description:
+          type: ["string", "null"]
+        priority:
+          type: string
+          enum: [critical, high, medium, low]
+        frequency:
+          type: integer
+        opportunityScore:
+          type: ["number", "null"]
+        affectedUsers:
+          type: integer
+        createdAt:
+          type: string
+          format: date-time
+        updatedAt:
+          type: string
+          format: date-time
+
+    PainPointInput:
+      type: object
+      required: [title, priority]
+      properties:
+        themeId:
+          type: integer
+        segmentId:
+          type: integer
+        title:
+          type: string
+          minLength: 1
+        description:
+          type: string
+        priority:
+          type: string
+          enum: [critical, high, medium, low]
+        frequency:
+          type: integer
+        opportunityScore:
+          type: number
+        affectedUsers:
+          type: integer
+
+    PainPointUpdate:
+      type: object
+      properties:
+        themeId:
+          type: ["integer", "null"]
+        segmentId:
+          type: ["integer", "null"]
+        title:
+          type: string
+        description:
+          type: string
+        priority:
+          type: string
+          enum: [critical, high, medium, low]
+        frequency:
+          type: integer
+        opportunityScore:
+          type: number
+        affectedUsers:
+          type: integer
+
+    # ── Themes ────────────────────────────────────────────────────────────────
+    Theme:
+      type: object
+      required: [id, userId, name, frequency, priorityScore, createdAt, updatedAt]
+      properties:
+        id:
+          type: integer
+        userId:
+          type: string
+        name:
+          type: string
+        description:
+          type: ["string", "null"]
+        color:
+          type: ["string", "null"]
+        frequency:
+          type: integer
+        priorityScore:
+          type: number
+        businessImpact:
+          type: ["string", "null"]
+          enum: [critical, high, medium, low, null]
+        insightCount:
+          type: integer
+        painPointCount:
+          type: integer
+        createdAt:
+          type: string
+          format: date-time
+        updatedAt:
+          type: string
+          format: date-time
+
+    ThemeInput:
+      type: object
+      required: [name]
+      properties:
+        name:
+          type: string
+          minLength: 1
+        description:
+          type: string
+        color:
+          type: string
+        priorityScore:
+          type: number
+        businessImpact:
+          type: string
+          enum: [critical, high, medium, low]
+
+    ThemeUpdate:
+      type: object
+      properties:
+        name:
+          type: string
+        description:
+          type: string
+        color:
+          type: string
+        frequency:
+          type: integer
+        priorityScore:
+          type: number
+        businessImpact:
+          type: string
+          enum: [critical, high, medium, low]
+
+    # ── Segments ──────────────────────────────────────────────────────────────
+    Segment:
+      type: object
+      required: [id, userId, name, type, createdAt, updatedAt]
+      properties:
+        id:
+          type: integer
+        userId:
+          type: string
+        name:
+          type: string
+        type:
+          type: string
+          enum: [enterprise, startup, student, developer, admin, manager, customer_support, small_business, other]
+        description:
+          type: ["string", "null"]
+        size:
+          type: integer
+        sentiment:
+          type: ["string", "null"]
+          enum: [positive, negative, neutral, mixed, null]
+        customerValue:
+          type: ["string", "null"]
+          enum: [high, medium, low, null]
+        topRequest:
+          type: ["string", "null"]
+        insightCount:
+          type: integer
+        painPointCount:
+          type: integer
+        createdAt:
+          type: string
+          format: date-time
+        updatedAt:
+          type: string
+          format: date-time
+
+    SegmentInput:
+      type: object
+      required: [name, type]
+      properties:
+        name:
+          type: string
+          minLength: 1
+        type:
+          type: string
+          enum: [enterprise, startup, student, developer, admin, manager, customer_support, small_business, other]
+        description:
+          type: string
+        size:
+          type: integer
+        sentiment:
+          type: string
+          enum: [positive, negative, neutral, mixed]
+        customerValue:
+          type: string
+          enum: [high, medium, low]
+        topRequest:
+          type: string
+
+    SegmentUpdate:
+      type: object
+      properties:
+        name:
+          type: string
+        type:
+          type: string
+          enum: [enterprise, startup, student, developer, admin, manager, customer_support, small_business, other]
+        description:
+          type: string
+        size:
+          type: integer
+        sentiment:
+          type: string
+          enum: [positive, negative, neutral, mixed]
+        customerValue:
+          type: string
+          enum: [high, medium, low]
+        topRequest:
+          type: string
+
+    # ── Roadmap ───────────────────────────────────────────────────────────────
+    RoadmapItem:
+      type: object
+      required: [id, userId, title, horizon, priority, createdAt, updatedAt]
+      properties:
+        id:
+          type: integer
+        userId:
+          type: string
+        themeId:
+          type: ["integer", "null"]
+        segmentId:
+          type: ["integer", "null"]
+        title:
+          type: string
+        problem:
+          type: ["string", "null"]
+        evidence:
+          type: ["string", "null"]
+        suggestedSolution:
+          type: ["string", "null"]
+        expectedBusinessImpact:
+          type: ["string", "null"]
+        horizon:
+          type: string
+          enum: [now, next, later]
+        priority:
+          type: string
+          enum: [critical, high, medium, low]
+        estimatedEffort:
+          type: ["string", "null"]
+          enum: [small, medium, large, xl, null]
+        opportunityScore:
+          type: ["number", "null"]
+        status:
+          type: string
+          enum: [planned, in_progress, completed, cancelled]
+        createdAt:
+          type: string
+          format: date-time
+        updatedAt:
+          type: string
+          format: date-time
+
+    RoadmapItemInput:
+      type: object
+      required: [title, horizon, priority]
+      properties:
+        themeId:
+          type: integer
+        segmentId:
+          type: integer
+        title:
+          type: string
+          minLength: 1
+        problem:
+          type: string
+        evidence:
+          type: string
+        suggestedSolution:
+          type: string
+        expectedBusinessImpact:
+          type: string
+        horizon:
+          type: string
+          enum: [now, next, later]
+        priority:
+          type: string
+          enum: [critical, high, medium, low]
+        estimatedEffort:
+          type: string
+          enum: [small, medium, large, xl]
+        opportunityScore:
+          type: number
+        status:
+          type: string
+          enum: [planned, in_progress, completed, cancelled]
+
+    RoadmapItemUpdate:
+      type: object
+      properties:
+        themeId:
+          type: ["integer", "null"]
+        segmentId:
+          type: ["integer", "null"]
+        title:
+          type: string
+        problem:
+          type: string
+        evidence:
+          type: string
+        suggestedSolution:
+          type: string
+        expectedBusinessImpact:
+          type: string
+        horizon:
+          type: string
+          enum: [now, next, later]
+        priority:
+          type: string
+          enum: [critical, high, medium, low]
+        estimatedEffort:
+          type: string
+          enum: [small, medium, large, xl]
+        opportunityScore:
+          type: number
+        status:
+          type: string
+          enum: [planned, in_progress, completed, cancelled]
+
+    # ── Reports ───────────────────────────────────────────────────────────────
+    Report:
+      type: object
+      required: [id, userId, title, type, status, createdAt, updatedAt]
+      properties:
+        id:
+          type: integer
+        userId:
+          type: string
+        title:
+          type: string
+        type:
+          type: string
+          enum: [executive_summary, pain_points, feature_requests, full_analysis, roadmap]
+        status:
+          type: string
+          enum: [generating, ready, failed]
+        summary:
+          type: ["string", "null"]
+        topProblems:
+          type: ["string", "null"]
+        recommendations:
+          type: ["string", "null"]
+        downloadUrl:
+          type: ["string", "null"]
+        createdAt:
+          type: string
+          format: date-time
+        updatedAt:
+          type: string
+          format: date-time
+
+    ReportInput:
+      type: object
+      required: [title, type]
+      properties:
+        title:
+          type: string
+          minLength: 1
+        type:
+          type: string
+          enum: [executive_summary, pain_points, feature_requests, full_analysis, roadmap]
+
+    # ── Analytics ─────────────────────────────────────────────────────────────
+    DashboardStats:
+      type: object
+      required: [totalResearch, totalInsights, totalPainPoints, highPriorityOpportunities, totalSegments, avgSentimentScore, weeklyResearch, monthlyGrowth]
+      properties:
+        totalResearch:
+          type: integer
+        totalInsights:
+          type: integer
+        totalPainPoints:
+          type: integer
+        highPriorityOpportunities:
+          type: integer
+        totalSegments:
+          type: integer
+        avgSentimentScore:
+          type: number
+        weeklyResearch:
+          type: integer
+        monthlyGrowth:
+          type: number
+
+    TrendPoint:
+      type: object
+      required: [week, insights, painPoints, uploads]
+      properties:
+        week:
+          type: string
+        insights:
+          type: integer
+        painPoints:
+          type: integer
+        uploads:
+          type: integer
+
+    SentimentBreakdown:
+      type: object
+      required: [positive, negative, neutral, mixed]
+      properties:
+        positive:
+          type: integer
+        negative:
+          type: integer
+        neutral:
+          type: integer
+        mixed:
+          type: integer
+
+    ThemeStat:
+      type: object
+      required: [id, name, frequency, priorityScore, color]
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+        frequency:
+          type: integer
+        priorityScore:
+          type: number
+        color:
+          type: ["string", "null"]
+
+    SegmentStat:
+      type: object
+      required: [id, name, type, insightCount, painPointCount]
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+        type:
+          type: string
+        insightCount:
+          type: integer
+        painPointCount:
+          type: integer
+        sentiment:
+          type: ["string", "null"]
+
+    MonthlyUpload:
+      type: object
+      required: [month, count]
+      properties:
+        month:
+          type: string
+        count:
+          type: integer
+
+    # ── Search ────────────────────────────────────────────────────────────────
+    SearchQuery:
+      type: object
+      required: [query]
+      properties:
+        query:
+          type: string
+          minLength: 1
+
+    SearchResult:
+      type: object
+      required: [answer, sources]
+      properties:
+        answer:
+          type: string
+        sources:
+          type: array
+          items:
+            $ref: "#/components/schemas/SearchSource"
+
+    SearchSource:
+      type: object
+      required: [type, id, title]
+      properties:
+        type:
+          type: string
+          enum: [research, insight, pain_point, theme]
+        id:
+          type: integer
+        title:
+          type: string
+        excerpt:
+          type: ["string", "null"]
