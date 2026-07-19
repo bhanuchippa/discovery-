@@ -1,0 +1,581 @@
+Build a production-ready, full-stack AI SaaS web application called "DiscoveryOS – Product Discovery & User Research Intelligence."
+
+The application should have an enterprise-level UI/UX similar to Linear, Notion AI, Vercel, Stripe Dashboard, and Atlassian products.
+
+Use the following technology stack:
+
+Frontend:
+- React 19
+- TypeScript
+- Vite
+- Tailwind CSS
+- shadcn/ui
+- Framer Motion
+- React Router
+- React Query
+- Recharts
+- Lucide Icons
+
+Backend:
+- Node.js
+- Express.js
+- TypeScript
+
+Database:
+- PostgreSQL
+- Prisma ORM
+
+Authentication:
+- Clerk Authentication
+or
+- Firebase Authentication
+
+Storage:
+- Supabase Storage
+or
+- Cloudinary
+
+AI:
+- OpenAI GPT
+or
+- Google Gemini API
+
+Charts:
+- Recharts
+
+Deployment Ready:
+- Replit
+- Vercel
+- Railway
+
+The application should be responsive and optimized for desktop, tablet and mobile.
+
+--------------------------------------------------
+MAIN PURPOSE
+--------------------------------------------------
+
+DiscoveryOS helps Product Managers organize customer research into actionable product insights.
+
+Users should upload interviews, survey responses, support conversations and product feedback.
+
+The AI analyzes everything automatically and generates product opportunities for roadmap planning.
+
+--------------------------------------------------
+LANDING PAGE
+--------------------------------------------------
+
+Create an impressive landing page with:
+
+Hero Section
+
+Headline:
+"Turn Customer Conversations into Product Decisions."
+
+Subheadline:
+DiscoveryOS uses AI to analyze interviews, surveys, support tickets and customer feedback to uncover high-impact product opportunities.
+
+Buttons:
+
+Start Free
+
+Watch Demo
+
+Features Section
+
+AI Insight Extraction
+
+Interview Analysis
+
+Survey Intelligence
+
+Roadmap Prioritization
+
+Customer Segmentation
+
+Product Opportunity Reports
+
+Dashboard Preview
+
+Testimonials
+
+Pricing
+
+FAQ
+
+Footer
+
+Animations throughout the page.
+
+--------------------------------------------------
+AUTHENTICATION
+--------------------------------------------------
+
+Signup
+
+Login
+
+Forgot Password
+
+Email Verification
+
+Google Login
+
+User Profile
+
+Dark Mode
+
+--------------------------------------------------
+DASHBOARD
+--------------------------------------------------
+
+Professional sidebar containing:
+
+Dashboard
+
+Research Upload
+
+Interviews
+
+Surveys
+
+Support Tickets
+
+AI Insights
+
+Pain Points
+
+User Segments
+
+Themes
+
+Roadmap
+
+Reports
+
+Analytics
+
+Settings
+
+--------------------------------------------------
+DASHBOARD OVERVIEW
+--------------------------------------------------
+
+Show KPI Cards:
+
+Total Research Uploaded
+
+Insights Extracted
+
+Pain Points
+
+High Priority Opportunities
+
+Customer Segments
+
+Average Sentiment
+
+Weekly Research
+
+Monthly Growth
+
+Display:
+
+Trend Charts
+
+Pie Charts
+
+Bar Charts
+
+Heatmaps
+
+Timeline
+
+--------------------------------------------------
+UPLOAD CENTER
+--------------------------------------------------
+
+Allow upload of:
+
+PDF
+
+DOCX
+
+TXT
+
+CSV
+
+XLSX
+
+Audio
+
+Video
+
+Transcripts
+
+Support Chats
+
+Survey CSV
+
+Show upload progress.
+
+Automatically process uploaded files.
+
+--------------------------------------------------
+AI PIPELINE
+--------------------------------------------------
+
+After upload:
+
+Extract text
+
+Clean text
+
+Detect language
+
+Summarize
+
+Identify:
+
+Pain Points
+
+Feature Requests
+
+Customer Goals
+
+Problems
+
+User Needs
+
+Complaints
+
+Positive Feedback
+
+Negative Feedback
+
+Recurring Topics
+
+Automatically classify content.
+
+--------------------------------------------------
+THEME CLUSTERING
+--------------------------------------------------
+
+Cluster insights into themes like:
+
+Pricing
+
+Performance
+
+UI
+
+Authentication
+
+Notifications
+
+Mobile Experience
+
+Analytics
+
+Integrations
+
+Security
+
+Customization
+
+Display:
+
+Theme
+
+Frequency
+
+Priority Score
+
+Business Impact
+
+--------------------------------------------------
+USER SEGMENTS
+--------------------------------------------------
+
+Automatically detect:
+
+Enterprise
+
+Startup
+
+Student
+
+Developer
+
+Admin
+
+Manager
+
+Customer Support
+
+Small Business
+
+For each segment show:
+
+Pain Points
+
+Top Requests
+
+Most Requested Features
+
+Sentiment
+
+Customer Value
+
+--------------------------------------------------
+AI PRIORITIZATION
+--------------------------------------------------
+
+Generate an Opportunity Score based on:
+
+Frequency
+
+Revenue Impact
+
+User Value
+
+Business Value
+
+Customer Satisfaction
+
+Urgency
+
+Show priority labels:
+
+Critical
+
+High
+
+Medium
+
+Low
+
+--------------------------------------------------
+ROADMAP GENERATOR
+--------------------------------------------------
+
+Generate roadmap sections:
+
+Now
+
+Next
+
+Later
+
+Each item should include:
+
+Problem
+
+Evidence
+
+Suggested Solution
+
+Expected Business Impact
+
+Customer Segment
+
+Estimated Priority
+
+--------------------------------------------------
+SEARCH
+--------------------------------------------------
+
+Global AI Search
+
+Natural language queries such as:
+
+"What is the biggest customer complaint?"
+
+"Which feature is requested most?"
+
+"Show startup user pain points."
+
+"What should we build next?"
+
+--------------------------------------------------
+REPORT GENERATOR
+--------------------------------------------------
+
+Generate downloadable reports:
+
+PDF
+
+DOCX
+
+CSV
+
+PowerPoint
+
+Executive Summary
+
+Include:
+
+Top Problems
+
+Themes
+
+Feature Requests
+
+Charts
+
+Recommendations
+
+Roadmap
+
+--------------------------------------------------
+ANALYTICS PAGE
+--------------------------------------------------
+
+Show:
+
+Pain Point Trends
+
+Feature Request Trends
+
+Sentiment Analysis
+
+Research Growth
+
+Monthly Uploads
+
+Top Customer Segments
+
+Most Discussed Topics
+
+Opportunity Score Distribution
+
+--------------------------------------------------
+SETTINGS
+--------------------------------------------------
+
+Workspace Settings
+
+AI Provider
+
+Theme
+
+Notifications
+
+Team Members
+
+API Keys
+
+Profile
+
+--------------------------------------------------
+ADMIN PANEL
+--------------------------------------------------
+
+Admin Dashboard
+
+Manage Users
+
+Manage Teams
+
+Workspace Analytics
+
+Storage Usage
+
+AI Usage
+
+Reports Generated
+
+Subscription Status
+
+--------------------------------------------------
+DESIGN REQUIREMENTS
+--------------------------------------------------
+
+Premium SaaS interface.
+
+Rounded cards.
+
+Glassmorphism.
+
+Gradient buttons.
+
+Modern typography.
+
+Smooth animations.
+
+Professional color palette.
+
+Beautiful dashboard.
+
+Dark and Light mode.
+
+Excellent spacing.
+
+Accessible UI.
+
+--------------------------------------------------
+EXTRAS
+--------------------------------------------------
+
+Drag-and-drop uploads
+
+Real-time notifications
+
+Skeleton loaders
+
+Error boundaries
+
+Toast notifications
+
+Export charts
+
+Responsive tables
+
+Keyboard shortcuts
+
+Command palette
+
+Autosave
+
+Role-based access
+
+Pagination
+
+Filtering
+
+Sorting
+
+Infinite scrolling
+
+Search everywhere
+
+--------------------------------------------------
+CODE REQUIREMENTS
+--------------------------------------------------
+
+Use reusable React components.
+
+Use clean folder architecture.
+
+Use TypeScript everywhere.
+
+No hardcoded data.
+
+Use APIs.
+
+No UI bugs.
+
+No console errors.
+
+No TypeScript errors.
+
+No Tailwind errors.
+
+Proper validation.
+
+Secure authentication.
+
+Professional code comments.
+
+Production-ready architecture.
+
+Generate the entire application step-by-step, including frontend, backend, database schema, API endpoints, authentication, AI integration, deployment configuration, and documentation. Ensure the application is fully functional, scalable, and hackathon-ready.
